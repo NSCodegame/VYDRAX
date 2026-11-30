@@ -1,0 +1,126 @@
+# ============================================================
+# VYDRAX Platform — .gitignore
+# ============================================================
+
+
+# ------------------------------------------------------------
+# Python
+# ------------------------------------------------------------
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+dist/
+build/
+*.egg-info/
+.eggs/
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.so
+
+
+# ------------------------------------------------------------
+# Node.js / Frontend
+# ------------------------------------------------------------
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.vite/
+frontend/.vite/
+*.tsbuildinfo
+.next/
+.nuxt/
+.output/
+
+
+# ------------------------------------------------------------
+# Environment Files
+# Keep .env.example files — ignore everything else
+# ------------------------------------------------------------
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/.env
+frontend/.env.local
+frontend/.env.*.local
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+
+# ------------------------------------------------------------
+# IDE & Editor
+# ------------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+
+
+# ------------------------------------------------------------
+# OS
+# ------------------------------------------------------------
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+
+# ------------------------------------------------------------
+# Project — large binary assets
+# ------------------------------------------------------------
+uploads/*.mp4
+uploads/*.avi
+uploads/*.webm
+uploads/*.mkv
+uploads/*.mov
+models/*.pt
+models/*.onnx
+models/*.bin
+*.zip
+*.tar.gz
+*.tar.bz2
+
+
+# ------------------------------------------------------------
+# Database
+# ------------------------------------------------------------
+*.db
+*.sqlite
+*.sqlite3
+
+
+# ------------------------------------------------------------
+# Logs
+# ------------------------------------------------------------
+*.log
+logs/
+backend/logs/
+frontend/logs/
+
+# Large uploads
+uploads/videos/
+backend/uploads/videos/
+*.mp4
+*.avi
+*.mov

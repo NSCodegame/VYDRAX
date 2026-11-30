@@ -1,0 +1,15 @@
+INFO:     Will watch for changes in these directories: ['D:\\Project\\VYDRAX\\backend']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [6196] using WatchFiles
+WARNING: [VYDRAX SECURITY] SECRET_KEY is using the insecure development default. Set a secure SECRET_KEY in your .env file for production deployments.
+D:\Project\VYDRAX\backend\.venv\Lib\site-packages\pydantic\_internal\_fields.py:132: UserWarning: Field "model_name" in DetectionResult has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+D:\Project\VYDRAX\backend\.venv\Lib\site-packages\pydantic\_internal\_fields.py:132: UserWarning: Field "model_type" in ModelStatusResponse has conflict with protected namespace "model_".
+
+You may be able to resolve this warning by setting `model_config['protected_namespaces'] = ()`.
+  warnings.warn(
+INFO:     Started server process [18592]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.

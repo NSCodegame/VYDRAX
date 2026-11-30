@@ -1,0 +1,517 @@
+/* ============================================================
+   VYDRAX Platform — Global Stylesheet
+   Tailwind directives + CSS custom properties + base styles
+   ============================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------
+   Design Tokens — CSS Custom Properties
+   ------------------------------------------------------------ */
+:root {
+  /* Backgrounds */
+  --color-bg-primary:   #0a0d14;   /* deep navy — app shell */
+  --color-bg-secondary: #0f1520;   /* panel navy — sidebars, drawers */
+  --color-bg-tertiary:  #161d2e;   /* card bg — content surfaces */
+  --color-bg-hover:     #1a2238;   /* hover state — interactive bg */
+
+  /* Borders */
+  --color-border:        #1e2a40;  /* default border */
+  --color-border-subtle: #162032;  /* de-emphasised dividers */
+
+  /* Accent / Severity */
+  --color-accent-green: #00ff9d;   /* tactical green — primary CTA, active */
+  --color-accent-red:   #ff3b3b;   /* critical severity */
+  --color-accent-amber: #ffb300;   /* warning severity */
+  --color-accent-cyan:  #00d4ff;   /* informational / cyan */
+
+  /* Severity aliases (semantic) */
+  --color-severity-critical: var(--color-accent-red);
+  --color-severity-high:     #ff6b35;   /* orange — high */
+  --color-severity-medium:   var(--color-accent-amber);
+  --color-severity-low:      var(--color-accent-cyan);
+  --color-severity-info:     #6b7cff;   /* indigo — informational status */
+
+  /* Status dot colours */
+  --color-status-online:      var(--color-accent-green);
+  --color-status-offline:     var(--color-accent-red);
+  --color-status-idle:        var(--color-accent-amber);
+  --color-status-unknown:     var(--color-text-secondary);
+
+  /* Text */
+  --color-text-primary:   #e8eaf0; /* primary readable text */
+  --color-text-secondary: #7a8499; /* muted / supporting text */
+  --color-text-muted:     #4a5470; /* disabled / placeholder text */
+
+  /* Typography scale — fluid-ish rem values */
+  --text-xs:   0.75rem;    /* 12px */
+  --text-sm:   0.875rem;   /* 14px */
+  --text-base: 1rem;       /* 16px */
+  --text-lg:   1.125rem;   /* 18px */
+  --text-xl:   1.25rem;    /* 20px */
+  --text-2xl:  1.5rem;     /* 24px */
+  --text-3xl:  1.875rem;   /* 30px */
+  --text-4xl:  2.25rem;    /* 36px */
+
+  /* Line heights */
+  --leading-tight:  1.25;
+  --leading-snug:   1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.625;
+
+  /* Spacing / radius */
+  --radius-sm:  0.25rem;   /* 4px */
+  --radius-md:  0.375rem;  /* 6px */
+  --radius-lg:  0.5rem;    /* 8px */
+  --radius-xl:  0.75rem;   /* 12px */
+  --radius-2xl: 1rem;      /* 16px */
+
+  /* Shadows */
+  --shadow-sm:  0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md:  0 4px 12px 0 rgba(0, 0, 0, 0.5);
+  --shadow-lg:  0 8px 24px 0 rgba(0, 0, 0, 0.6);
+  --shadow-glow-green: 0 0 12px rgba(0, 255, 157, 0.25);
+  --shadow-glow-red:   0 0 12px rgba(255, 59, 59, 0.3);
+  --shadow-glow-cyan:  0 0 12px rgba(0, 212, 255, 0.25);
+
+  /* Transitions */
+  --transition-fast:   150ms ease;
+  --transition-normal: 200ms ease;
+  --transition-slow:   300ms ease;
+
+  /* Z-index scale */
+  --z-base:    0;
+  --z-raised:  10;
+  --z-overlay: 100;
+  --z-modal:   200;
+  --z-toast:   300;
+  --z-tooltip: 400;
+}
+
+/* ------------------------------------------------------------
+   Base Layer — Reset & Defaults
+   ------------------------------------------------------------ */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-bg-primary);
+    color: var(--color-text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+    min-height: 100vh;
+
+    /* Font rendering */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Heading scale */
+  h1 {
+    font-size: var(--text-3xl);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    color: var(--color-text-primary);
+    letter-spacing: -0.02em;
+  }
+
+  h2 {
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    line-height: var(--leading-tight);
+    color: var(--color-text-primary);
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    font-size: var(--text-xl);
+    font-weight: 600;
+    line-height: var(--leading-snug);
+    color: var(--color-text-primary);
+  }
+
+  h4 {
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: var(--leading-snug);
+    color: var(--color-text-primary);
+  }
+
+  h5, h6 {
+    font-size: var(--text-base);
+    font-weight: 500;
+    line-height: var(--leading-normal);
+    color: var(--color-text-secondary);
+  }
+
+  p {
+    color: var(--color-text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* Monospace — data values, IDs, code */
+  code,
+  kbd,
+  pre,
+  samp {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', monospace;
+    font-size: 0.9em;
+  }
+
+  pre {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    padding: 1rem;
+    overflow-x: auto;
+    color: var(--color-accent-cyan);
+  }
+
+  /* Links */
+  a {
+    color: var(--color-accent-green);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  a:hover {
+    color: color-mix(in srgb, var(--color-accent-green) 80%, white);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--color-accent-green);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  /* Form elements */
+  input,
+  textarea,
+  select {
+    background-color: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    color: var(--color-text-primary);
+    font-family: inherit;
+    font-size: var(--text-sm);
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--color-text-muted);
+  }
+
+  input:focus,
+  textarea:focus,
+  select:focus {
+    outline: none;
+    border-color: var(--color-accent-green);
+    box-shadow: 0 0 0 3px rgba(0, 255, 157, 0.15);
+  }
+
+  input:disabled,
+  textarea:disabled,
+  select:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  /* Buttons */
+  button {
+    font-family: inherit;
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+
+  /* Tables */
+  table {
+    border-collapse: collapse;
+    width: 100%;
+  }
+
+  th {
+    color: var(--color-text-muted);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* Dividers */
+  hr {
+    border: none;
+    border-top: 1px solid var(--color-border);
+    margin: 1.5rem 0;
+  }
+
+  /* Images */
+  img,
+  video {
+    max-width: 100%;
+    display: block;
+  }
+
+  /* Selection */
+  ::selection {
+    background-color: rgba(0, 255, 157, 0.2);
+    color: var(--color-text-primary);
+  }
+}
+
+/* ------------------------------------------------------------
+   Component Layer — Reusable Patterns
+   ------------------------------------------------------------ */
+@layer components {
+
+  /* --- Scrollbar --- */
+  .scrollbar-vydrax {
+    scrollbar-width: thin;
+    scrollbar-color: var(--color-border) transparent;
+  }
+
+  .scrollbar-vydrax::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  .scrollbar-vydrax::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  .scrollbar-vydrax::-webkit-scrollbar-thumb {
+    background-color: var(--color-border);
+    border-radius: 3px;
+  }
+
+  .scrollbar-vydrax::-webkit-scrollbar-thumb:hover {
+    background-color: var(--color-text-muted);
+  }
+
+  /* --- Focus rings --- */
+  .focus-ring {
+    outline: none;
+  }
+
+  .focus-ring:focus-visible {
+    outline: 2px solid var(--color-accent-green);
+    outline-offset: 2px;
+    border-radius: var(--radius-md);
+  }
+
+  .focus-ring-inset:focus-visible {
+    outline: 2px solid var(--color-accent-green);
+    outline-offset: -2px;
+  }
+
+  /* --- Card surface --- */
+  .card-surface {
+    background-color: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+  }
+
+  .card-surface-hover {
+    background-color: var(--color-bg-tertiary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-xl);
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .card-surface-hover:hover {
+    background-color: var(--color-bg-hover);
+    border-color: color-mix(in srgb, var(--color-border) 60%, var(--color-accent-green));
+  }
+
+  /* --- Severity badges --- */
+  .badge-critical {
+    background-color: rgba(255, 59, 59, 0.15);
+    color: var(--color-accent-red);
+    border: 1px solid rgba(255, 59, 59, 0.3);
+  }
+
+  .badge-high {
+    background-color: rgba(255, 107, 53, 0.15);
+    color: #ff6b35;
+    border: 1px solid rgba(255, 107, 53, 0.3);
+  }
+
+  .badge-medium {
+    background-color: rgba(255, 179, 0, 0.15);
+    color: var(--color-accent-amber);
+    border: 1px solid rgba(255, 179, 0, 0.3);
+  }
+
+  .badge-low {
+    background-color: rgba(0, 212, 255, 0.15);
+    color: var(--color-accent-cyan);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+  }
+
+  .badge-info {
+    background-color: rgba(107, 124, 255, 0.15);
+    color: #6b7cff;
+    border: 1px solid rgba(107, 124, 255, 0.3);
+  }
+
+  /* --- Status indicator dot --- */
+  .status-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    flex-shrink: 0;
+  }
+
+  .status-dot-online  { background-color: var(--color-status-online);  box-shadow: 0 0 6px rgba(0, 255, 157, 0.5); }
+  .status-dot-offline { background-color: var(--color-status-offline); box-shadow: 0 0 6px rgba(255, 59, 59, 0.5); }
+  .status-dot-idle    { background-color: var(--color-status-idle);    box-shadow: 0 0 6px rgba(255, 179, 0, 0.5); }
+  .status-dot-unknown { background-color: var(--color-status-unknown); }
+
+  /* --- Glow accents --- */
+  .glow-green { box-shadow: var(--shadow-glow-green); }
+  .glow-red   { box-shadow: var(--shadow-glow-red); }
+  .glow-cyan  { box-shadow: var(--shadow-glow-cyan); }
+
+  /* --- Panel / sidebar background --- */
+  .panel-bg {
+    background-color: var(--color-bg-secondary);
+    border-right: 1px solid var(--color-border);
+  }
+
+  /* --- Section divider --- */
+  .section-divider {
+    border-top: 1px solid var(--color-border-subtle);
+    margin: 1rem 0;
+  }
+
+  /* --- Monospace data display --- */
+  .data-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: var(--text-xs);
+    color: var(--color-accent-cyan);
+    letter-spacing: 0.03em;
+  }
+
+  /* --- Tactical label (caps, spaced) --- */
+  .label-tactical {
+    font-size: var(--text-xs);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text-muted);
+  }
+
+  /* --- Overlay backdrop --- */
+  .overlay-backdrop {
+    background-color: rgba(10, 13, 20, 0.8);
+    backdrop-filter: blur(4px);
+  }
+}
+
+/* ------------------------------------------------------------
+   Utility Layer — Single-purpose helpers
+   ------------------------------------------------------------ */
+@layer utilities {
+
+  /* Text colour shorthands */
+  .text-accent-green { color: var(--color-accent-green); }
+  .text-accent-red   { color: var(--color-accent-red); }
+  .text-accent-amber { color: var(--color-accent-amber); }
+  .text-accent-cyan  { color: var(--color-accent-cyan); }
+  .text-muted        { color: var(--color-text-muted); }
+  .text-secondary    { color: var(--color-text-secondary); }
+
+  /* Background shorthands */
+  .bg-primary   { background-color: var(--color-bg-primary); }
+  .bg-secondary { background-color: var(--color-bg-secondary); }
+  .bg-tertiary  { background-color: var(--color-bg-tertiary); }
+  .bg-hover     { background-color: var(--color-bg-hover); }
+
+  /* Border shorthands */
+  .border-default { border-color: var(--color-border); }
+  .border-subtle  { border-color: var(--color-border-subtle); }
+
+  /* Smooth transitions */
+  .transition-colors-fast   { transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast); }
+  .transition-colors-normal { transition: color var(--transition-normal), background-color var(--transition-normal), border-color var(--transition-normal); }
+
+  /* Truncate helpers */
+  .truncate-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .truncate-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Full-height layout helper */
+  .h-screen-safe {
+    height: 100dvh;
+  }
+
+  /* Hide scrollbar but keep functionality */
+  .scrollbar-hidden {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .scrollbar-hidden::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   Global scrollbar defaults (applied to entire document)
+   ------------------------------------------------------------ */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border) var(--color-bg-primary);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-border);
+  border-radius: 4px;
+  border: 2px solid var(--color-bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--color-text-muted);
+}
+
+::-webkit-scrollbar-corner {
+  background: var(--color-bg-primary);
+}
